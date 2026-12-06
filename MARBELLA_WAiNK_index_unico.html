@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>MARBELLA WAiNK</title>
+<!-- Versión web de archivo único: sin manifiesto ni modo offline -->
+<style>
+:root{--bg:#0d0e11;--panel:#17191e;--muted:#9da3ad;--red:#ef3340;--line:#292c33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f5f7;font:15px system-ui,Arial}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#24262d,#111216);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:2px;font-size:21px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:900px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat,.panel,.vehicle{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat b{font-size:22px;display:block}.stat small,.muted{color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;margin:17px 0}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:#292c33;color:white;font-weight:650;cursor:pointer}
+button.active,.primary{background:var(--red)}input,select{background:#101216;border:1px solid var(--line);border-radius:9px;padding:11px;color:white;width:100%;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vehicle h3{margin:7px 0 3px}.vehicle p{margin:3px 0;color:var(--muted);font-size:13px}
+.vehicle .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.vehicle button{font-size:12px;padding:8px}
+.photo{width:100%;height:125px;object-fit:cover;border-radius:9px;background:#252830}.hidden{display:none}.bar{height:8px;background:#30333a;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+h2{font-size:18px;margin:18px 0 10px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+small{font-size:12px}.mission{padding:12px 0;border-bottom:1px solid var(--line)}.pill{font-size:11px;color:#ff8b92;border:1px solid #71323a;border-radius:20px;padding:4px 8px}
+footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
+</style></head>
+<body>
+<header><div class="brand">MARBELLA <span>WAiNK</span></div><div class="tag">TU MUNDO. TU GARAJE. TU COLECCIÓN.</div></header>
+<main>
+<section class="stats">
+<div class="stat"><b id="count">0</b><small>Vehículos registrados</small></div>
+<div class="stat"><b id="xp">0</b><small>Experiencia XP</small></div>
+<div class="stat"><b id="level">1</b><small>Nivel</small></div>
+</section>
+<nav>
+<button class="active" data-tab="catalog">Catálogo</button><button data-tab="garage">Mi garaje</button><button data-tab="missions">Misiones</button><button data-tab="profile">Perfil</button>
+</nav>
+<section id="catalog">
+<div class="row"><input id="search" placeholder="Buscar marca o modelo…"><select id="type"><option value="">Todos</option><option>Coche</option><option>Moto</option></select></div>
+<div id="vehicles" class="grid"></div>
+</section>
+<section id="garage" class="hidden"><h2>Mi garaje</h2><p class="muted">Tus vehículos vistos, fotografiados y soñados.</p><div id="garageList" class="grid"></div></section>
+<section id="missions" class="hidden"><h2>Misiones y recompensas</h2><div id="missionList" class="panel"></div></section>
+<section id="profile" class="hidden">
+<h2>Tu perfil</h2><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"></div>
+<h2>Añadir avistamiento</h2><div class="panel"><input id="customName" placeholder="Marca y modelo"><select id="customType"><option>Coche</option><option>Moto</option></select><input id="customPhoto" type="file" accept="image/*" capture="environment"><button class="primary" id="addCustom">Guardar vehículo fotografiado</button><p class="muted">La foto se guarda en este dispositivo. Evita fotografiar personas o matrículas identificables sin permiso.</p></div>
+</section>
+<footer>La grandeza nace de pequeños comienzos. · Prototipo local v0.2</footer>
+</main>
+<script>
+const seed=[
+["Porsche","911 GT3 RS","Coche"],["Ferrari","296 GTB","Coche"],["Lamborghini","Huracán STO","Coche"],["McLaren","720S","Coche"],["Aston Martin","Vantage","Coche"],["Mercedes-AMG","A 45 S","Coche"],["BMW","M3 Competition","Coche"],["Audi","RS 6 Avant","Coche"],["SEAT","Ibiza FR","Coche"],["Volkswagen","Golf R","Coche"],["Toyota","GR Supra","Coche"],["Nissan","GT-R","Coche"],["Ford","Mustang GT","Coche"],["Chevrolet","Corvette C8","Coche"],["Dodge","Challenger SRT","Coche"],["Mazda","MX-5","Coche"],["Honda","Civic Type R","Coche"],["Subaru","WRX STI","Coche"],["Alpine","A110","Coche"],["Lotus","Emira","Coche"],["Ducati","Panigale V4","Moto"],["Yamaha","YZF-R1","Moto"],["Kawasaki","Ninja ZX-10R","Moto"],["BMW Motorrad","S 1000 RR","Moto"],["Honda","CBR1000RR-R","Moto"],["Aprilia","RSV4","Moto"],["KTM","1290 Super Duke R","Moto"],["Triumph","Street Triple RS","Moto"],["Harley-Davidson","Fat Boy","Moto"],["Suzuki","GSX-R1000","Moto"],["Tesla","Model S Plaid","Coche"],["Rimac","Nevera","Coche"],["Bugatti","Chiron","Coche"],["Pagani","Huayra","Coche"],["Koenigsegg","Jesko","Coche"],["Bentley","Continental GT","Coche"],["Rolls-Royce","Ghost","Coche"],["Renault","Mégane R.S.","Coche"],["Hyundai","i30 N","Coche"],["Peugeot","208 GTi","Coche"]
+].map((v,i)=>({id:i+1,brand:v[0],model:v[1],type:v[2],status:"",photo:""}));
+let data=JSON.parse(localStorage.wainkData||"null")||{items:seed,xp:0,claimed:[]};
+const missions=[["Primer avistamiento","Registra tu primer vehículo",30,d=>d.items.some(x=>x.status)],["Ojo de halcón","Registra 5 vehículos",75,d=>d.items.filter(x=>x.status).length>=5],["Cazador de motos","Registra 2 motos",80,d=>d.items.filter(x=>x.type==="Moto"&&x.status).length>=2],["Tu primer recuerdo","Añade una foto",100,d=>d.items.some(x=>x.photo)],["Coleccionista","Registra 10 vehículos",180,d=>d.items.filter(x=>x.status).length>=10]];
+function save(){localStorage.wainkData=JSON.stringify(data);render()}
+function level(){return Math.floor(data.xp/250)+1}
+function card(x){return `<article class="vehicle">${x.photo?`<img class="photo" src="${x.photo}">`:`<div class="photo" style="display:grid;place-items:center;font-size:42px"> ${x.type==="Moto"?"🏍️":"🚘"} </div>`}<h3>${x.brand} ${x.model}</h3><p>${x.type} · ${x.status||"Sin descubrir"}</p><div class="actions"><button onclick="setStatus(${x.id},'Visto')">Visto</button><button onclick="setStatus(${x.id},'Deseado')">Lo quiero</button><button onclick="setStatus(${x.id},'Propio')">Lo tengo</button><button onclick="photoFor(${x.id})">📷 Foto</button></div></article>`}
+function render(){
+document.getElementById("count").textContent=data.items.filter(x=>x.status).length;
+document.getElementById("xp").textContent=data.xp;document.getElementById("level").textContent=level();
+const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("type").value;
+document.getElementById("vehicles").innerHTML=data.items.filter(x=>(x.brand+" "+x.model).toLowerCase().includes(q)&&(!t||x.type===t)).map(card).join("");
+document.getElementById("garageList").innerHTML=data.items.filter(x=>x.status).map(card).join("")||"<p class='muted'>Tu garaje está vacío. Empieza descubriendo vehículos.</p>";
+let done=0;document.getElementById("missionList").innerHTML=missions.map((m,i)=>{let ok=m[3](data),claimed=data.claimed.includes(i);if(ok)done++;return `<div class="mission"><b>${m[0]}</b> <span class="pill">${m[2]} XP</span><p class="muted">${m[1]}</p>${claimed?"<small>Recompensa cobrada ✓</small>":ok?`<button class="primary" onclick="claim(${i})">Cobrar recompensa</button>`:"<small>En progreso</small>"}</div>`}).join("");
+let p=data.xp%250;document.getElementById("progress").style.width=(p/2.5)+"%";document.getElementById("progressText").textContent=`${p}/250 XP para el siguiente nivel · ${done}/${missions.length} misiones completadas`;
+}
+window.setStatus=(id,s)=>{let x=data.items.find(x=>x.id===id);if(!x.status&&s!=="Deseado")data.xp+=10;x.status=s;save()};
+window.claim=i=>{if(!data.claimed.includes(i)&&missions[i][3](data)){data.claimed.push(i);data.xp+=missions[i][2];save()}};
+window.photoFor=id=>{let inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.capture="environment";inp.onchange=()=>readPhoto(inp.files[0],id);inp.click()};
+function readPhoto(file,id){if(!file)return;let r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,900/img.width);c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);let x=data.items.find(x=>x.id===id);x.photo=c.toDataURL("image/jpeg",.72);data.xp+=25;save()};img.src=r.result};r.readAsDataURL(file)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["catalog","garage","missions","profile"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))});
+document.getElementById("search").oninput=render;document.getElementById("type").onchange=render;
+document.getElementById("addCustom").onclick=()=>{let name=document.getElementById("customName").value.trim(),file=document.getElementById("customPhoto").files[0];if(!name){alert("Escribe marca y modelo");return}let parts=name.split(" ");let x={id:Date.now(),brand:parts.shift(),model:parts.join(" ")||"Modelo",type:document.getElementById("customType").value,status:"Visto",photo:""};data.items.push(x);if(file)readPhoto(file,x.id);else{data.xp+=10;save()}document.getElementById("customName").value=""};
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=u;a.download="marbella-waink-backup.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.items||!Array.isArray(d.items))throw 0;data=d;save();alert("Copia restaurada")}catch{alert("Archivo no válido")}};r.readAsText(f)};
+
+render();
+</script></body></html>
